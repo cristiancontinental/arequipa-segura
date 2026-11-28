@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreReporteRequest;
 use App\Models\Categoria;
 use App\Services\IncidenteService;
+use App\Support\RegionArequipa;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 
@@ -19,6 +20,8 @@ class ReporteController extends Controller
     {
         return view('reportar', [
             'categorias' => Categoria::where('activa', true)->orderBy('nombre')->get(),
+            // Provincias y distritos de la región para la lista del paso 3.
+            'distritos' => collect(RegionArequipa::distritos())->groupBy('provincia'),
         ]);
     }
 
@@ -26,7 +29,7 @@ class ReporteController extends Controller
     public function store(StoreReporteRequest $request): RedirectResponse
     {
         $this->incidentes->registrar(
-            $request->safe()->only(['categoria_id', 'descripcion', 'latitud', 'longitud']),
+            $request->safe()->only(['categoria_id', 'descripcion', 'latitud', 'longitud', 'ubigeo']),
             $request->file('evidencia')
         );
 

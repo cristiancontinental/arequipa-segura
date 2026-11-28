@@ -31,7 +31,7 @@ class Incidente extends Model
 
     protected $fillable = [
         'categoria_id', 'descripcion', 'latitud_aprox', 'longitud_aprox',
-        'estado', 'aprobado_en', 'vence_en',
+        'distrito', 'provincia', 'estado', 'aprobado_en', 'vence_en',
     ];
 
     protected $casts = [

@@ -1,6 +1,6 @@
 /**
  * Formulario de reporte. La ubicación se elige de dos formas:
- *  1. Eligiendo el distrito en una lista (lo más rápido).
+ *  1. Eligiendo la provincia y el distrito de la región Arequipa (lo más rápido).
  *  2. Opcionalmente, afinando el punto en el mapa o con "Usar mi ubicación".
  * El mapa se crea solo cuando la persona abre "Afinar en el mapa".
  * Librería: Leaflet 1.9.4 (BSD-2-Clause). Mapa base: © OpenStreetMap contributors.
@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const estado = document.getElementById('ubicacion-estado');
   const formulario = document.getElementById('form-reporte');
   const zona = document.getElementById('zona');
+  const provincia = document.getElementById('provincia');
   const detalles = document.getElementById('afinar');
   const aviso = document.getElementById('aviso-formulario');
   if (!contenedor || !formulario) return;
@@ -65,22 +66,43 @@ document.addEventListener('DOMContentLoaded', () => {
     estado.textContent = 'Ubicación ya marcada. Puedes cambiarla si quieres.';
   }
 
-  // 1) Elegir el distrito.
+  // 1) Elegir la provincia: la lista de distritos muestra solo los de esa
+  //    provincia. Se reconstruye la lista porque ocultar <option> no funciona
+  //    en todos los celulares.
+  const gruposOriginales = Array.from(zona.querySelectorAll('optgroup')).map((g) => g.cloneNode(true));
+  const opcionVacia = zona.options[0].cloneNode(true);
+
+  provincia.addEventListener('change', () => {
+    const elegido = zona.value;
+    zona.replaceChildren(opcionVacia.cloneNode(true));
+    gruposOriginales
+      .filter((g) => !provincia.value || g.label === provincia.value)
+      .forEach((g) => zona.appendChild(g.cloneNode(true)));
+    zona.value = Array.from(zona.options).some((o) => o.value === elegido) ? elegido : '';
+    if (!zona.value) {
+      inputLat.value = '';
+      inputLng.value = '';
+      estado.textContent = '';
+    }
+  });
+
+  // 2) Elegir el distrito: se usa la ubicación de su capital.
   zona.addEventListener('change', () => {
     const opcion = zona.options[zona.selectedIndex];
     if (!opcion || !opcion.dataset.lat) return;
     const lat = parseFloat(opcion.dataset.lat);
     const lng = parseFloat(opcion.dataset.lng);
-    guardarUbicacion(lat, lng, 'Zona elegida: ' + opcion.value + '. Se guardará de forma aproximada.');
-    if (mapa) mapa.setView([lat, lng], 14);
+    provincia.value = opcion.dataset.provincia;
+    guardarUbicacion(lat, lng, 'Zona elegida: ' + opcion.textContent + ' (' + opcion.dataset.provincia + '). Se guardará de forma aproximada.');
+    if (mapa) mapa.setView([lat, lng], 13);
   });
 
-  // 2) Afinar en el mapa (el mapa se crea al abrir el recuadro).
+  // 3) Afinar en el mapa (el mapa se crea al abrir el recuadro).
   detalles.addEventListener('toggle', () => {
     if (detalles.open) setTimeout(iniciarMapa, 50);
   });
 
-  // 3) Usar la ubicación actual (solo al pulsar el botón).
+  // 4) Usar la ubicación actual (solo al pulsar el botón).
   document.getElementById('usar-ubicacion').addEventListener('click', () => {
     if (!navigator.geolocation) {
       estado.textContent = 'Tu navegador no permite obtener la ubicación. Elige tu zona en la lista.';
@@ -118,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!inputLat.value || !inputLng.value) {
       e.preventDefault();
-      mostrarAviso('Elige tu zona en la lista (paso 3).', zona);
+      mostrarAviso('Elige tu provincia y distrito (paso 3).', zona);
     }
   });
 });

@@ -9,14 +9,31 @@
 
 @section('contenido')
     <h1>Mapa preventivo</h1>
-    <p class="bajada">Alertas de vecinos de los últimos 7 días, revisadas por un moderador. No son hechos confirmados ni deben usarse para señalar a personas.</p>
+    <p class="bajada">Alertas de vecinos de toda la región Arequipa en los últimos 7 días, revisadas por un moderador. No son hechos confirmados ni deben usarse para señalar a personas.</p>
 
-    <div id="mapa" data-url="{{ route('api.alertas') }}" role="img" aria-label="Mapa de calor con las zonas que tienen alertas recientes"></div>
+    {{-- Filtro por provincia: funciona sin JavaScript (formulario GET). --}}
+    <form method="GET" action="{{ route('mapa') }}" class="filtro-provincia">
+        <label for="filtro-provincia">Provincia</label>
+        <div class="filtro-fila">
+            <select id="filtro-provincia" name="provincia">
+                <option value="">Toda la región</option>
+                @foreach ($provincias as $opcion)
+                    <option value="{{ $opcion }}" @selected($provincia === $opcion)>{{ $opcion }}</option>
+                @endforeach
+            </select>
+            <button type="submit" class="boton boton-azul">Ver</button>
+        </div>
+    </form>
+
+    <div id="mapa"
+         data-url="{{ route('api.alertas', array_filter(['provincia' => $provincia])) }}"
+         data-limites="{{ json_encode($limites) }}"
+         role="img" aria-label="Mapa de calor con las zonas que tienen alertas recientes"></div>
     <p id="mapa-estado" class="conteo" aria-live="polite"></p>
 
-    <h2>Alertas vigentes</h2>
+    <h2>Alertas vigentes{{ $provincia ? ' en la provincia de '.$provincia : '' }}</h2>
     @if ($alertas->isEmpty())
-        <p class="vacio">No hay alertas vigentes por ahora. Si viste algo, puedes <a href="{{ route('reportes.create') }}">reportarlo sin crear una cuenta</a>.</p>
+        <p class="vacio">No hay alertas vigentes {{ $provincia ? 'en esta provincia' : '' }} por ahora. Si viste algo, puedes <a href="{{ route('reportes.create') }}">reportarlo sin crear una cuenta</a>.</p>
     @else
         <ul class="alertas">
             @foreach ($alertas as $alerta)
@@ -24,7 +41,12 @@
                 <li class="alerta tono-{{ $apariencia['tono'] }}">
                     <div class="alerta-cabeza">
                         <span class="insignia insignia-chica"><x-icono :nombre="$apariencia['icono']" /></span>
-                        <h3>{{ $alerta->categoria->nombre }}</h3>
+                        <div>
+                            <h3>{{ $alerta->categoria->nombre }}</h3>
+                            @if ($alerta->distrito)
+                                <p class="alerta-zona">{{ $alerta->distrito }}, {{ $alerta->provincia }}</p>
+                            @endif
+                        </div>
                     </div>
                     <p class="alerta-texto">{{ $alerta->descripcion }}</p>
                     <p class="alerta-fechas">

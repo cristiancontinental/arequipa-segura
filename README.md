@@ -1,10 +1,12 @@
 # Arequipa Segura
 
 Aplicación web (Laravel 12, arquitectura MVC) de prevención ciudadana y acceso rápido a servicios de
-emergencia en Arequipa. Proyecto del curso de **Programación Web** (Universidad Continental), Consolidado 2.
+emergencia para toda la **región Arequipa** (8 provincias y 109 distritos). Proyecto del curso de
+**Programación Web** (Universidad Continental), Consolidado 2.
 
 - **Mapa Preventivo:** los ciudadanos reportan **sin cuenta**; un moderador aprueba o rechaza; los reportes
-  aprobados se muestran como mapa de calor y vencen a los 7 días.
+  aprobados se muestran como mapa de calor y vencen a los 7 días. El reporte se ubica eligiendo provincia y
+  distrito; el servidor solo acepta puntos dentro de la región y el mapa se puede filtrar por provincia.
 - **Enlace de Emergencia Crítica:** botones de llamada (`tel:`) por tipo de emergencia y botón SOS que envía la
   ubicación **una sola vez** a un contacto de confianza (WhatsApp o SMS). Estos casos no se publican en el mapa.
 
@@ -80,7 +82,7 @@ Los reportes de ejemplo solo se crean si `APP_ENV=local`.
 php artisan test
 ```
 
-Son 45 pruebas (usan SQLite en memoria; no tocan la base de datos MySQL). Cubren: envío de reportes sin cuenta,
+Son 53 pruebas (usan SQLite en memoria; no tocan la base de datos MySQL). Cubren: envío de reportes sin cuenta,
 validación en el servidor, rechazo de archivos que no son imágenes, redirección al login, autorización por roles,
 usuarios desactivados, moderación (aprobar, rechazar, eliminar), CRUD de categorías, vencimiento a 7 días, mapa solo
 con alertas vigentes, prevención de XSS (texto con `<script>` escapado), entrada con comilla (SQL), módulo de
@@ -146,6 +148,8 @@ curl -sI https://arequipa-segura-hazel.vercel.app/ | grep -iE "content-security|
 - Laravel, https://laravel.com (MIT).
 - Leaflet 1.9.4, https://leafletjs.com (BSD de 2 cláusulas), cargado desde cdnjs.
 - Leaflet.heat 0.2.0, https://github.com/Leaflet/Leaflet.heat (BSD de 2 cláusulas, según su repositorio).
+- Provincias, distritos y contornos de la región Arequipa (`resources/data/`, detalle en `resources/data/LEEME.md`):
+  ubigeo-peru-aumentado de J. M. Castagnetto (MIT) y peru-geojson de J. Eladio (Mozilla Public License 2.0).
 - Mapa base y datos: © colaboradores de OpenStreetMap, https://www.openstreetmap.org/copyright (ODbL); la atribución
   aparece en el mapa.
 - Tipografía Atkinson Hyperlegible Next (Braille Institute), https://github.com/googlefonts/atkinson-hyperlegible-next

@@ -16,12 +16,14 @@ return [
     // para no revelar domicilios exactos.
     'decimales_coordenadas' => 3,
 
-    // Rectángulo geográfico aceptado (zona de Arequipa) para validar el reporte.
+    // Rectángulo que encierra la región Arequipa (8 provincias, 109 distritos).
+    // Es un primer filtro rápido; luego App\Support\RegionArequipa comprueba
+    // que el punto esté dentro de un distrito de la región.
     'limites' => [
-        'lat_min' => -16.70,
-        'lat_max' => -16.15,
-        'lng_min' => -71.85,
-        'lng_max' => -71.25,
+        'lat_min' => -17.32,
+        'lat_max' => -14.60,
+        'lng_min' => -75.11,
+        'lng_max' => -70.78,
     ],
 
     /*

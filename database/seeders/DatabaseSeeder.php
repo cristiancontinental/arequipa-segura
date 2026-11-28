@@ -6,6 +6,7 @@ use App\Models\Categoria;
 use App\Models\ContactoEmergencia;
 use App\Models\Incidente;
 use App\Models\User;
+use App\Support\RegionArequipa;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -55,14 +56,21 @@ class DatabaseSeeder extends Seeder
                 [$robos, -16.392, -71.547, 'Intentaron forzar la puerta de una casa que estaba sola durante el día.'],
                 [$robos, -16.395, -71.520, 'Vecinos comentan robos recientes en esta cuadra.'],
                 [$taxis, -16.370, -71.540, 'Vehículo sin identificación pidiendo a pasajeros que suban rápido.'],
+                // Ejemplos fuera de la ciudad: la aplicación cubre toda la región Arequipa.
+                [$robos, -17.029, -72.016, 'Intentaron ingresar a una vivienda cerca del malecón.'],
+                [$taxis, -16.624, -72.711, 'Auto sin placa ofrecía llevar pasajeros desde el terminal.'],
             ];
 
             foreach ($ejemplos as [$categoria, $lat, $lng, $texto]) {
+                $zona = RegionArequipa::ubicar($lat, $lng);
+
                 Incidente::create([
                     'categoria_id' => $categoria->id,
                     'descripcion' => $texto,
                     'latitud_aprox' => $lat,
                     'longitud_aprox' => $lng,
+                    'distrito' => $zona['distrito'] ?? null,
+                    'provincia' => $zona['provincia'] ?? null,
                     'estado' => Incidente::ESTADO_APROBADO,
                     'aprobado_en' => now()->subDays(1),
                     'vence_en' => now()->addDays(6),

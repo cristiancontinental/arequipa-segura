@@ -6,24 +6,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 @endpush
 
-@php
-    // Centros aproximados de los distritos. Se guardan redondeados (unos 110 metros).
-    $zonas = [
-        'Arequipa (Cercado)' => [-16.399, -71.535],
-        'Alto Selva Alegre' => [-16.375, -71.520],
-        'Cayma' => [-16.370, -71.540],
-        'Cerro Colorado' => [-16.380, -71.560],
-        'Jacobo Hunter' => [-16.440, -71.560],
-        'José Luis Bustamante y Rivero' => [-16.420, -71.520],
-        'Mariano Melgar' => [-16.400, -71.500],
-        'Miraflores' => [-16.395, -71.520],
-        'Paucarpata' => [-16.430, -71.500],
-        'Sabandía' => [-16.455, -71.495],
-        'Sachaca' => [-16.420, -71.570],
-        'Yanahuara' => [-16.390, -71.545],
-    ];
-
-@endphp
 
 @section('contenido')
     <h1>Reportar una situación</h1>
@@ -54,11 +36,26 @@
 
         <fieldset class="paso">
             <legend>3. ¿En qué zona?</legend>
-            <label for="zona">Elige el distrito</label>
-            <select id="zona">
-                <option value="">Elige una zona</option>
-                @foreach ($zonas as $nombre => [$lat, $lng])
-                    <option value="{{ $nombre }}" data-lat="{{ $lat }}" data-lng="{{ $lng }}">{{ $nombre }}</option>
+            {{-- Región Arequipa: 8 provincias y 109 distritos. Al elegir la provincia,
+                 la lista de distritos se reduce a los de esa provincia (reportar.js). --}}
+            <label for="provincia">Provincia</label>
+            <select id="provincia">
+                <option value="">Todas las provincias</option>
+                @foreach ($distritos->keys() as $provincia)
+                    <option value="{{ $provincia }}">{{ $provincia }}</option>
+                @endforeach
+            </select>
+
+            <label for="zona">Distrito</label>
+            <select id="zona" name="ubigeo">
+                <option value="">Elige el distrito</option>
+                @foreach ($distritos as $provincia => $lista)
+                    <optgroup label="{{ $provincia }}">
+                        @foreach ($lista as $distrito)
+                            <option value="{{ $distrito['ubigeo'] }}" data-lat="{{ $distrito['lat'] }}" data-lng="{{ $distrito['lng'] }}"
+                                    data-provincia="{{ $provincia }}" @selected(old('ubigeo') === $distrito['ubigeo'])>{{ $distrito['distrito'] }}</option>
+                        @endforeach
+                    </optgroup>
                 @endforeach
             </select>
 
