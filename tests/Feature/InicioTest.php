@@ -37,4 +37,17 @@ class InicioTest extends TestCase
             ->assertOk()
             ->assertSee('Reportar una situación');
     }
+
+    public function test_cada_llamada_rapida_usa_el_color_de_su_institucion(): void
+    {
+        ContactoEmergencia::create(['situacion' => 'incendio', 'servicio' => 'Bomberos', 'telefono' => '116', 'activo' => true]);
+        ContactoEmergencia::create(['situacion' => 'violencia_familiar', 'servicio' => 'Línea 100 (Ministerio de la Mujer)', 'telefono' => '100', 'activo' => true]);
+
+        $this->get(route('inicio'))
+            ->assertOk()
+            ->assertSee('tecla tono-bomberos', false)
+            ->assertSee('tecla tono-linea100', false)
+            // En la tecla se muestra el nombre corto del servicio.
+            ->assertSee('<span class="tecla-servicio">Línea 100</span>', false);
+    }
 }
