@@ -694,6 +694,44 @@ details summary {
     font-weight: 700;
 }
 
+/* MOSTRAR U OCULTAR CONTRASEÑA (mostrar-password.js) */
+
+.campo-password {
+    position: relative;
+}
+
+.campo-password input {
+    padding-right: 104px;
+}
+
+.boton-ver-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    min-width: 88px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1.5px solid var(--lavanda);
+    border-radius: var(--radio-chico);
+    background: var(--blanco);
+    color: var(--lavanda);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton-ver-password[aria-pressed="true"] {
+    background: var(--lavanda);
+    color: var(--blanco);
+}
+
+/* Separa el botón de envío del último campo del formulario. */
+:is(.campo-password, input:not([type=hidden]), select, textarea, .nota) + .boton {
+    margin-top: 18px;
+}
+
 /* REPORTAR: PASOS */
 
 .paso {
