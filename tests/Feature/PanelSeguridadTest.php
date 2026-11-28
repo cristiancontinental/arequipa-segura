@@ -119,4 +119,12 @@ class PanelSeguridadTest extends TestCase
 
         $this->assertSame(1, Incidente::count());
     }
+
+        public function test_los_formularios_de_contrasena_cargan_el_boton_para_mostrarla(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('js/mostrar-password.js', false)
+            ->assertSee('type="password"', false);
+    }
 }
