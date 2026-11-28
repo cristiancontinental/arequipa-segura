@@ -72,7 +72,7 @@ class UsuarioController extends Controller
      * La contraseña es obligatoria al crear y opcional al editar; debe tener
      * al menos 12 caracteres con mayúsculas, minúsculas y números.
      */
-private function validar(Request $request, ?User $usuario = null): array
+    private function validar(Request $request, ?User $usuario = null): array
     {
         $minPassword = (int) (config('arequipa.password_min') ?? 12);
 
@@ -91,6 +91,10 @@ private function validar(Request $request, ?User $usuario = null): array
         if (empty($datos['password'])) {
             unset($datos['password']);
         }
+
+        return $datos;
+    }
+}
 
         return $datos;
     }
