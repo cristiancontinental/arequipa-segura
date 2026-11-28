@@ -30,7 +30,7 @@ class CabecerasSeguridad
             "style-src 'self' https://cdnjs.cloudflare.com",
             "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://cdnjs.cloudflare.com",
             "font-src 'self'",
-            "connect-src 'self'",
+            "connect-src 'self' https://cloudflare.com",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
