@@ -94,3 +94,4 @@ private function validar(Request $request, ?User $usuario = null): array
 
         return $datos;
     }
+}
