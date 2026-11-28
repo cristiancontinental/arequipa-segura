@@ -8,6 +8,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 /** CRUD de moderadores y administradores (solo administrador). */
 class UsuarioController extends Controller
@@ -24,7 +25,9 @@ class UsuarioController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        User::create($this->validar($request));
+        // La contraseña que define el administrador es temporal: el nuevo
+        // usuario debe cambiarla en su primer ingreso (corrección H01/H02).
+        User::create($this->validar($request) + ['debe_cambiar_password' => true]);
 
         return redirect()->route('admin.usuarios.index')->with('status', 'Usuario creado.');
     }
@@ -43,6 +46,12 @@ class UsuarioController extends Controller
             return back()->withErrors(['rol' => 'No puedes quitarte el rol de administrador ni desactivar tu propia cuenta.'])->withInput();
         }
 
+        // Si el administrador asigna una contraseña a otra persona, esta es
+        // temporal y deberá cambiarse en el siguiente ingreso.
+        if (isset($datos['password']) && ! $usuario->is($request->user())) {
+            $datos['debe_cambiar_password'] = true;
+        }
+
         $usuario->update($datos);
 
         return redirect()->route('admin.usuarios.index')->with('status', 'Usuario actualizado.');
@@ -59,14 +68,20 @@ class UsuarioController extends Controller
         return back()->with('status', 'Usuario eliminado.');
     }
 
-    /** La contraseña es obligatoria al crear y opcional al editar. */
+    /**
+     * La contraseña es obligatoria al crear y opcional al editar; debe tener
+     * al menos 12 caracteres con mayúsculas, minúsculas y números.
+     */
     private function validar(Request $request, ?User $usuario = null): array
     {
         $datos = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($usuario?->id)],
             'rol' => ['required', Rule::in([User::ROL_MODERADOR, User::ROL_ADMINISTRADOR])],
-            'password' => [$usuario ? 'nullable' : 'required', 'string', 'min:8'],
+            'password' => [
+                $usuario ? 'nullable' : 'required', 'string',
+                Password::min(config('arequipa.password_min'))->letters()->mixedCase()->numbers(),
+            ],
         ]);
         $datos['activo'] = $request->boolean('activo');
 

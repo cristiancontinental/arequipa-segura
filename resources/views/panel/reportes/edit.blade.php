@@ -45,7 +45,7 @@
             <input id="motivo" name="motivo" type="text" maxlength="255">
             <button type="submit" class="boton boton-naranja">Rechazar</button>
         </form>
-        <form method="POST" action="{{ route('panel.reportes.destroy', $incidente) }}" onsubmit="return confirm('¿Eliminar este reporte definitivamente?');">
+        <form method="POST" action="{{ route('panel.reportes.destroy', $incidente) }}" data-confirmar="¿Eliminar este reporte definitivamente?">
             @csrf
             @method('DELETE')
             <button type="submit" class="boton boton-rojo">Eliminar</button>

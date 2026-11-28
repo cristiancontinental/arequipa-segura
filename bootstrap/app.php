@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Reconocer las conexiones HTTPS detrás del proxy de Railway.
         $middleware->trustProxies(at: '*');
+
+        // Cabeceras de seguridad (CSP, HSTS, etc.) en todas las páginas.
+        $middleware->append(\App\Http\Middleware\CabecerasSeguridad::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -19,7 +19,7 @@
                         <td>{{ $contacto->activo ? 'Activo' : 'Inactivo' }}</td>
                         <td class="acciones">
                             <a class="boton boton-azul" href="{{ route('admin.contactos.edit', $contacto) }}">Editar</a>
-                            <form method="POST" action="{{ route('admin.contactos.destroy', $contacto) }}" onsubmit="return confirm('¿Eliminar este contacto?');">
+                            <form method="POST" action="{{ route('admin.contactos.destroy', $contacto) }}" data-confirmar="¿Eliminar este contacto?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="boton boton-rojo">Eliminar</button>
                             </form>

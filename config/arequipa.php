@@ -23,4 +23,23 @@ return [
         'lng_min' => -71.85,
         'lng_max' => -71.25,
     ],
+
+    /*
+    | Cuenta inicial del administrador (corrección H01/H02).
+    | Nunca se escriben contraseñas en el código: se leen de variables de
+    | entorno que solo existen en el .env local o en el panel de Vercel.
+    | Si faltan, el seeder no crea ninguna cuenta.
+    */
+    'admin_inicial' => [
+        'nombre' => env('ADMIN_NAME', 'Administrador'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
+    // Cuentas de demostración con contraseña aleatoria. Solo se crean si
+    // SEED_DEMO=true y NUNCA en producción, aunque la variable esté activa.
+    'sembrar_demo' => (bool) env('SEED_DEMO', false),
+
+    // Longitud mínima de las contraseñas de moderadores y administradores.
+    'password_min' => 12,
 ];
