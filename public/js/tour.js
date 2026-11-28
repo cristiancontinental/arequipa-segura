@@ -8,31 +8,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const esEmergencia = document.querySelector('a[href^="tel:"]') !== null && !document.querySelector('#tour-mapa');
 
 
+    // Mismo orden en que aparecen en la pantalla de inicio.
     const pasosInicio = [
         {
             selector: 'header',
-            titulo: '1. Barra de navegación superior',
-            texto: 'Toca "Arequipa Segura" para volver al inicio desde cualquier pantalla, o usa los accesos directos para ir al Mapa, Reportar o Emergencias.'
-        },
-        {
-            selector: '#tour-mapa',
-            titulo: '2. Consulta el mapa preventivo',
-            texto: 'Revisa las zonas con alertas aprobadas de los últimos 7 días en Arequipa antes de salir.'
-        },
-        {
-            selector: '#tour-reportar',
-            titulo: '3. Reporta sin crear cuenta',
-            texto: 'Si presencias una situación sospechosa, envía un reporte anónimo eligiendo la categoría y el distrito.'
-        },
-        {
-            selector: '#tour-ayuda',
-            titulo: '4. Enlace de emergencia y SOS',
-            texto: 'Accede a los números de auxilio y envía tu ubicación una sola vez a un contacto de confianza.'
+            titulo: '1. Barra superior',
+            texto: 'Toca "Arequipa Segura" para volver al inicio desde cualquier pantalla. Debajo están los accesos a Mapa, Reportar y Emergencias, siempre en el mismo lugar.'
         },
         {
             selector: '#tour-llamada',
-            titulo: '5. Llamada rápida directa',
-            texto: 'En emergencias críticas, toca cualquiera de estos botones para abrir el marcador de tu teléfono al instante.'
+            titulo: '2. Llamada rápida',
+            texto: 'Si estás en peligro, toca el botón de tu situación: se abre el marcador de tu teléfono con el número y tú confirmas la llamada.'
+        },
+        {
+            selector: '#tour-ayuda',
+            titulo: '3. Más números y SOS',
+            texto: 'Aquí encuentras todos los números de ayuda y el botón para enviar tu ubicación una sola vez a una persona de confianza.'
+        },
+        {
+            selector: '#tour-mapa',
+            titulo: '4. Mapa preventivo',
+            texto: 'Antes de salir, revisa las zonas con alertas aprobadas de los últimos 7 días en Arequipa.'
+        },
+        {
+            selector: '#tour-reportar',
+            titulo: '5. Reporta sin crear cuenta',
+            texto: 'Si viste una situación sospechosa, envía un reporte anónimo eligiendo qué viste y el distrito.'
         }
     ];
 
