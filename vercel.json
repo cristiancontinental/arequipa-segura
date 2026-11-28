@@ -9,20 +9,21 @@
   },
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "/build/(.*)",
       "headers": {
-        "X-Frame-Options": "DENY",
         "X-Content-Type-Options": "nosniff",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
         "Referrer-Policy": "strict-origin-when-cross-origin"
       },
-      "continue": true
-    },
-    {
-      "src": "/build/(.*)",
       "dest": "/build/$1"
     },
     {
       "src": "/(.*\\.(css|js|jpg|jpeg|png|gif|svg|ico|webp|woff|woff2|ttf|eot|json|txt|xml|pdf|map))",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
       "dest": "/$1"
     },
     {
@@ -42,6 +43,10 @@
     "VIEW_COMPILED_PATH": "/tmp",
     "CACHE_STORE": "database",
     "SESSION_DRIVER": "cookie",
-    "LOG_CHANNEL": "stderr"
+    "LOG_CHANNEL": "stderr",
+    "SESSION_SECURE_COOKIE": "true",
+    "SESSION_HTTP_ONLY": "true",
+    "SESSION_SAME_SITE": "lax",
+    "SEED_DEMO": "false"
   }
 }
