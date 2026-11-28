@@ -80,7 +80,7 @@ Los reportes de ejemplo solo se crean si `APP_ENV=local`.
 php artisan test
 ```
 
-Son 43 pruebas (usan SQLite en memoria; no tocan la base de datos MySQL). Cubren: envío de reportes sin cuenta,
+Son 44 pruebas (usan SQLite en memoria; no tocan la base de datos MySQL). Cubren: envío de reportes sin cuenta,
 validación en el servidor, rechazo de archivos que no son imágenes, redirección al login, autorización por roles,
 usuarios desactivados, moderación (aprobar, rechazar, eliminar), CRUD de categorías, vencimiento a 7 días, mapa solo
 con alertas vigentes, prevención de XSS (texto con `<script>` escapado), entrada con comilla (SQL), módulo de
@@ -148,6 +148,9 @@ curl -sI https://arequipa-segura-hazel.vercel.app/ | grep -iE "content-security|
 - Leaflet.heat 0.2.0, https://github.com/Leaflet/Leaflet.heat (BSD de 2 cláusulas, según su repositorio).
 - Mapa base y datos: © colaboradores de OpenStreetMap, https://www.openstreetmap.org/copyright (ODbL); la atribución
   aparece en el mapa.
+- Tipografía Atkinson Hyperlegible Next (Braille Institute), https://github.com/googlefonts/atkinson-hyperlegible-next
+  (SIL Open Font License 1.1, archivo `public/fonts/OFL-AtkinsonHyperlegibleNext.txt`); se aloja en el propio sitio.
+- Íconos: SVG propios del proyecto (`resources/views/components/icono.blade.php`), sin librerías externas.
 - Código del proyecto: licencia MIT (archivo `LICENSE`).
 
 ## Flujo de trabajo con Git del equipo
