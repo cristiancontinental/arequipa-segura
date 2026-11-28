@@ -11,8 +11,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (!contenedor) return;
 
-  // Centro aproximado de la ciudad de Arequipa.
-  const mapa = L.map(contenedor).setView([-16.409, -71.537], 12);
+  // Al inicio se ve toda la región Arequipa; luego se acerca a las alertas.
+  const region = JSON.parse(contenedor.dataset.limites);
+  const mapa = L.map(contenedor).fitBounds(region);
 
   // Mapa base de OpenStreetMap (la atribución es obligatoria por su licencia).
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -33,6 +34,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       estado.textContent = 'No hay alertas vigentes por ahora.';
       return;
     }
+
+    // Encuadra las alertas (sin acercarse demasiado si hay una sola).
+    mapa.fitBounds(L.latLngBounds(puntos.map((p) => [p.lat, p.lng])), { padding: [30, 30], maxZoom: 13 });
 
     // Cada punto es [latitud, longitud, intensidad]; las coordenadas ya son aproximadas.
     L.heatLayer(

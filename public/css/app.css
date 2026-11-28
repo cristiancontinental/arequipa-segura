@@ -868,6 +868,35 @@ details summary {
     color: var(--texto-suave);
 }
 
+.filtro-provincia {
+    max-width: var(--ancho);
+    margin: 0 0 12px;
+}
+
+.filtro-provincia label {
+    margin-top: 0;
+}
+
+.filtro-fila {
+    display: flex;
+    gap: 8px;
+}
+
+.filtro-fila select {
+    flex: 1;
+    min-width: 0;
+}
+
+.filtro-fila select + .boton {
+    margin-top: 0;
+}
+
+.alerta-zona {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+}
+
 /* AVISOS */
 
 .aviso {

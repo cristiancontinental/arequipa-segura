@@ -15,20 +15,21 @@
     <div class="tabla-scroll">
         <table>
             <thead>
-                <tr><th>N.º</th><th>Categoría</th><th>Descripción</th><th>Estado</th><th>Recibido</th><th></th></tr>
+                <tr><th>N.º</th><th>Categoría</th><th>Zona</th><th>Descripción</th><th>Estado</th><th>Recibido</th><th></th></tr>
             </thead>
             <tbody>
                 @forelse ($reportes as $reporte)
                     <tr>
                         <td>{{ $reporte->id }}</td>
                         <td>{{ $reporte->categoria->nombre }}</td>
+                        <td>{{ $reporte->distrito ? $reporte->distrito.', '.$reporte->provincia : '—' }}</td>
                         <td>{{ \Illuminate\Support\Str::limit($reporte->descripcion, 90) }}</td>
                         <td>{{ ucfirst($reporte->estado) }}</td>
                         <td>{{ $reporte->created_at->format('d/m/Y H:i') }}</td>
                         <td><a class="boton boton-azul" href="{{ route('panel.reportes.edit', $reporte) }}">Revisar</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="6">No hay reportes en este estado.</td></tr>
+                    <tr><td colspan="7">No hay reportes en este estado.</td></tr>
                 @endforelse
             </tbody>
         </table>

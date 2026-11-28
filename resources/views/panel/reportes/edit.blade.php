@@ -4,7 +4,8 @@
 
 @section('contenido')
     <h1>Reporte #{{ $incidente->id }} <span class="etiqueta">{{ ucfirst($incidente->estado) }}</span></h1>
-    <p class="meta">Ubicación aproximada: {{ $incidente->latitud_aprox }}, {{ $incidente->longitud_aprox }}
+    <p class="meta">Zona: {{ $incidente->distrito ? $incidente->distrito.', provincia de '.$incidente->provincia : 'sin distrito asignado' }}.
+        Ubicación aproximada: {{ $incidente->latitud_aprox }}, {{ $incidente->longitud_aprox }}
         · Recibido {{ $incidente->created_at->format('d/m/Y H:i') }}</p>
 
     <form method="POST" action="{{ route('panel.reportes.update', $incidente) }}">
