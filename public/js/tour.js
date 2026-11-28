@@ -2,10 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const ruta = window.location.pathname;
     const esPanel = ruta.startsWith('/panel');
     const esAdmin = ruta.startsWith('/admin');
+    const esCuenta = ruta.startsWith('/cuenta');
     const esLogin = ruta.startsWith('/ingresar');
     const esMapa = document.querySelector('#mapa') !== null;
-    const esReporte = document.querySelector('form textarea') !== null && !esPanel && !esAdmin;
-    const esEmergencia = document.querySelector('a[href^="tel:"]') !== null && !document.querySelector('#tour-mapa');
+    const esReporte = document.querySelector('main form textarea') !== null && !esPanel && !esAdmin && !esCuenta;
+    const esEmergencia = document.querySelector('main a[href^="tel:"]') !== null && !document.querySelector('#tour-mapa');
+
+    // En las pantallas internas de administración/moderación ocultamos la guía ciudadana.
+    if (esPanel || esAdmin || esCuenta) {
+        const botonGuia = document.querySelector('#btn-tour, [data-tour-abrir], .boton-guia');
+        if (botonGuia) botonGuia.remove();
+        return;
+    }
 
 
     // Mismo orden en que aparecen en la pantalla de inicio.
