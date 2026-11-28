@@ -24,13 +24,19 @@ class UsuarioController extends Controller
     }
 
     public function store(Request $request): RedirectResponse
-    {
-        // La contraseña que define el administrador es temporal: el nuevo
-        // usuario debe cambiarla en su primer ingreso (corrección H01/H02).
-        User::create($this->validar($request) + ['debe_cambiar_password' => true]);
-
-        return redirect()->route('admin.usuarios.index')->with('status', 'Usuario creado.');
-    }
+        {
+            try {
+                User::create($this->validar($request) + ['debe_cambiar_password' => true]);
+            } catch (\Throwable $e) {
+                dd([
+                    'mensaje' => $e->getMessage(),
+                    'archivo' => $e->getFile(),
+                    'linea' => $e->getLine(),
+                ]);
+            }
+    
+            return redirect()->route('admin.usuarios.index')->with('status', 'Usuario creado.');
+        }
 
     public function edit(User $usuario): View
     {
