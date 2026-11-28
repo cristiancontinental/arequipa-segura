@@ -10,12 +10,12 @@ use App\Repositories\EloquentContactoEmergenciaRepository;
 use App\Repositories\EloquentEvidenciaRepository;
 use App\Repositories\EloquentIncidenteRepository;
 use App\Repositories\EloquentModeracionRepository;
-use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
-/**
- * Registra en el contenedor de servicios de Laravel qué implementación
- * concreta corresponde a cada contrato de repositorio.
- */
+use Illuminate\Support\ServiceProvider;
+use Throwable;
+
 class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
@@ -30,6 +30,13 @@ class AppServiceProvider extends ServiceProvider
     {
         if (app()->environment('production')) {
             URL::forceScheme('https');
+
+            try {
+                if (Schema::hasTable('incidentes') && ! Schema::hasColumn('incidentes', 'provincia')) {
+                    Artisan::call('migrate', ['--force' => true]);
+                }
+            } catch (Throwable) {
+            }
         }
     }
 }
