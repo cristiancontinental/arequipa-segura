@@ -19,7 +19,7 @@ class User extends Authenticatable
     public const ROL_MODERADOR = 'moderador';
 
     /** @var array<int, string> */
-    protected $fillable = ['name', 'email', 'password', 'rol', 'activo'];
+    protected $fillable = ['name', 'email', 'password', 'rol', 'activo', 'debe_cambiar_password'];
 
     /** @var array<int, string> */
     protected $hidden = ['password', 'remember_token'];
@@ -31,6 +31,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'activo' => 'boolean',
+            'debe_cambiar_password' => 'boolean',
         ];
     }
 

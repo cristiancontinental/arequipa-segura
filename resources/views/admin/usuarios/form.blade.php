@@ -21,8 +21,9 @@
             <option value="administrador" @selected(old('rol', $usuario->rol) === 'administrador')>Administrador</option>
         </select>
 
-        <label for="password">Contraseña {{ $usuario->exists ? '(déjala vacía para no cambiarla)' : '' }}</label>
-        <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" {{ $usuario->exists ? '' : 'required' }}>
+        <label for="password">Contraseña temporal {{ $usuario->exists ? '(déjala vacía para no cambiarla)' : '' }}</label>
+        <input id="password" name="password" type="password" minlength="{{ config('arequipa.password_min') }}" autocomplete="new-password" {{ $usuario->exists ? '' : 'required' }}>
+        <p class="nota">Mínimo {{ config('arequipa.password_min') }} caracteres, con mayúsculas, minúsculas y números. La persona deberá cambiarla en su primer ingreso.</p>
 
         <label class="casilla"><input type="checkbox" name="activo" value="1" @checked(old('activo', $usuario->activo))> Cuenta activa</label>
 
