@@ -27,7 +27,7 @@
 
 @section('contenido')
     <h1>Reportar una situación</h1>
-    <p class="nota">No necesitas cuenta: no se pide nombre, correo ni teléfono. Tu reporte será revisado por un moderador antes de publicarse. No escribas nombres de personas ni datos personales.</p>
+    <p class="bajada">No necesitas cuenta ni te pedimos datos. Un moderador lo revisa antes de publicarlo. No escribas nombres ni datos de otras personas.</p>
 
     <form id="form-reporte" method="POST" action="{{ route('reportes.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
@@ -36,9 +36,11 @@
             <legend>1. ¿Qué viste?</legend>
             <div class="categorias">
                 @foreach ($categorias as $categoria)
-                    <label class="categoria-opcion">
+                    @php($apariencia = \App\Support\Apariencia::categoria($categoria->nombre))
+                    <label class="categoria-opcion tono-{{ $apariencia['tono'] }}">
                         <input type="radio" name="categoria_id" value="{{ $categoria->id }}" @checked(old('categoria_id') == $categoria->id) required>
-                        <span>{{ $categoria->nombre }}</span>
+                        <span class="insignia"><x-icono :nombre="$apariencia['icono']" /></span>
+                        <span class="categoria-nombre">{{ $categoria->nombre }}</span>
                     </label>
                 @endforeach
             </div>
@@ -81,7 +83,7 @@
 
         <p id="aviso-formulario" class="aviso aviso-error" role="alert" hidden></p>
 
-        <button type="submit" class="boton boton-grande boton-verde">Enviar para revisión</button>
+        <button type="submit" class="boton boton-grande boton-azul">Enviar para revisión</button>
     </form>
 @endsection
 

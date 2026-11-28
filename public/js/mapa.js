@@ -37,12 +37,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Cada punto es [latitud, longitud, intensidad]; las coordenadas ya son aproximadas.
     L.heatLayer(
       puntos.map((p) => [p.lat, p.lng, p.intensidad]),
-      { radius: 30, blur: 20, maxZoom: 15 }
+      {
+        radius: 30, blur: 20, maxZoom: 15, minOpacity: 0.45,
+        // Del lavanda de la marca (pocas alertas) al rojo (muchas alertas).
+        gradient: { 0.35: '#b6abe3', 0.65: '#7c55b8', 1: '#c3281f' }
+      }
     ).addTo(mapa);
 
     estado.textContent = `Zonas con alertas recientes: ${puntos.length}.`;
-    estado.style.color = 'red';
-    estado.style.fontWeight = 'bold';
+    estado.classList.add('conteo-activo');
   } catch (error) {
     console.error(error);
     estado.textContent = 'No se pudo cargar el mapa. Revisa la lista de alertas de abajo.';
