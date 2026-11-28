@@ -81,6 +81,7 @@
     </div>
 
     <script src="{{ asset('js/confirmar.js') }}" defer></script>
+    <script src="{{ asset('js/mostrar-password.js') }}" defer></script>
     <script src="{{ asset('js/tour.js') }}" defer></script>
 </body>
 </html>
