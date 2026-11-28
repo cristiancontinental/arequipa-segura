@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -25,9 +26,13 @@ class UsuarioController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        // La contraseña que define el administrador es temporal: el nuevo
-        // usuario debe cambiarla en su primer ingreso (corrección H01/H02).
-        User::create($this->validar($request) + ['debe_cambiar_password' => true]);
+        $datos = $this->validar($request);
+
+        if (Schema::hasColumn('users', 'debe_cambiar_password')) {
+            $datos['debe_cambiar_password'] = true;
+        }
+
+        User::create($datos);
 
         return redirect()->route('admin.usuarios.index')->with('status', 'Usuario creado.');
     }
@@ -41,14 +46,11 @@ class UsuarioController extends Controller
     {
         $datos = $this->validar($request, $usuario);
 
-        // Evita que el administrador se quite sus propios permisos por error.
         if ($usuario->is($request->user()) && ($datos['rol'] !== User::ROL_ADMINISTRADOR || ! $datos['activo'])) {
             return back()->withErrors(['rol' => 'No puedes quitarte el rol de administrador ni desactivar tu propia cuenta.'])->withInput();
         }
 
-        // Si el administrador asigna una contraseña a otra persona, esta es
-        // temporal y deberá cambiarse en el siguiente ingreso.
-        if (isset($datos['password']) && ! $usuario->is($request->user())) {
+        if (isset($datos['password']) && ! $usuario->is($request->user()) && Schema::hasColumn('users', 'debe_cambiar_password')) {
             $datos['debe_cambiar_password'] = true;
         }
 
@@ -68,22 +70,15 @@ class UsuarioController extends Controller
         return back()->with('status', 'Usuario eliminado.');
     }
 
-    /**
-     * La contraseña es obligatoria al crear y opcional al editar; debe tener
-     * al menos 12 caracteres con mayúsculas, minúsculas y números.
-     */
-private function validar(Request $request, ?User $usuario = null): array
+    private function validar(Request $request, ?User $usuario = null): array
     {
-        $minPassword = (int) (config('arequipa.password_min') ?? 12);
-
         $datos = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($usuario?->id)],
             'rol' => ['required', Rule::in([User::ROL_MODERADOR, User::ROL_ADMINISTRADOR])],
             'password' => [
-                $usuario ? 'nullable' : 'required',
-                'string',
-                Password::min($minPassword)->letters()->mixedCase()->numbers(),
+                $usuario ? 'nullable' : 'required', 'string',
+                Password::min(config('arequipa.password_min'))->letters()->mixedCase()->numbers(),
             ],
         ]);
         $datos['activo'] = $request->boolean('activo');
