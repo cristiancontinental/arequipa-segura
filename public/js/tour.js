@@ -81,28 +81,28 @@ document.addEventListener('DOMContentLoaded', () => {
             titulo: '1. Barra de navegación superior',
             texto: 'Toca "Arequipa Segura" para volver al inicio desde cualquier pantalla, o usa los accesos directos para ir al Mapa, Reportar o Emergencias.'
         },
-        {
-            selector: 'form fieldset:nth-of-type(1)',
+              {
+            selector: 'main form fieldset:nth-of-type(1)',
             titulo: '2. Elige el tipo de situación',
             texto: 'Marca la categoría que mejor describe el incidente (como Falsos taxis, Incendios o Robos en viviendas).'
         },
         {
-            selector: 'form fieldset:nth-of-type(2)',
+            selector: 'main form fieldset:nth-of-type(2)',
             titulo: '3. Cuéntalo en pocas palabras',
             texto: 'Escribe qué pasó de forma breve y clara. Por tu seguridad, evita incluir nombres propios, placas o direcciones exactas.'
         },
         {
-            selector: 'form fieldset:nth-of-type(3)',
+            selector: 'main form fieldset:nth-of-type(3)',
             titulo: '4. Indica la zona aproximada',
             texto: 'Elige tu distrito en la lista o abre "Afinar en el mapa" para marcar una referencia aproximada.'
         },
         {
-            selector: 'form > details',
+            selector: 'main form > details',
             titulo: '5. Evidencia opcional (solo imagen)',
             texto: 'Si lo deseas, abre esta opción para adjuntar una foto JPG, PNG o WebP. Los metadatos de ubicación se borran solos.'
         },
         {
-            selector: 'form button[type="submit"]',
+            selector: 'main form button[type="submit"]',
             titulo: '6. Envía tu reporte anónimo',
             texto: 'Pulsa este botón para enviar el reporte. Un moderador lo revisará antes de publicarlo en el mapa preventivo.'
         }
