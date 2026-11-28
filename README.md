@@ -151,6 +151,10 @@ curl -sI https://arequipa-segura-hazel.vercel.app/ | grep -iE "content-security|
 - Tipografía Atkinson Hyperlegible Next (Braille Institute), https://github.com/googlefonts/atkinson-hyperlegible-next
   (SIL Open Font License 1.1, archivo `public/fonts/OFL-AtkinsonHyperlegibleNext.txt`); se aloja en el propio sitio.
 - Íconos: SVG propios del proyecto (`resources/views/components/icono.blade.php`), sin librerías externas.
+- Tipografía Atkinson Hyperlegible Next (Braille Institute), https://github.com/googlefonts/atkinson-hyperlegible-next
+  (SIL Open Font License 1.1, archivo `public/fonts/OFL-AtkinsonHyperlegibleNext.txt`); se aloja en el propio sitio.
+- Íconos: SVG propios del proyecto (`resources/views/components/icono.blade.php`), sin librerías externas.
+
 - Código del proyecto: licencia MIT (archivo `LICENSE`).
 
 ## Flujo de trabajo con Git del equipo
