@@ -17,7 +17,7 @@
                         <td>{{ $categoria->incidentes_count }}</td>
                         <td class="acciones">
                             <a class="boton boton-azul" href="{{ route('admin.categorias.edit', $categoria) }}">Editar</a>
-                            <form method="POST" action="{{ route('admin.categorias.destroy', $categoria) }}" onsubmit="return confirm('¿Eliminar esta categoría?');">
+                            <form method="POST" action="{{ route('admin.categorias.destroy', $categoria) }}" data-confirmar="¿Eliminar esta categoría?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="boton boton-rojo">Eliminar</button>
                             </form>

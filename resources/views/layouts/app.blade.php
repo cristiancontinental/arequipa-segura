@@ -24,6 +24,7 @@
                     <a href="{{ route('admin.contactos.index') }}">Contactos</a>
                     <a href="{{ route('admin.usuarios.index') }}">Usuarios</a>
                 @endif
+                <a href="{{ route('cuenta.password.edit') }}">Mi contraseña</a>
                 <form method="POST" action="{{ route('logout') }}" class="en-linea">
                     @csrf
                     <button type="submit" class="enlace">Salir</button>
@@ -73,8 +74,7 @@
         </div>
     </div>
 
+    <script src="{{ asset('js/confirmar.js') }}" defer></script>
     <script src="{{ asset('js/tour.js') }}" defer></script>
-</body>
-
 </body>
 </html>

@@ -43,12 +43,21 @@ php artisan schedule:work       # (otra terminal) ejecuta el vencimiento automá
 Para probar sin MySQL puedes usar SQLite: en `.env` cambia `DB_CONNECTION=sqlite`, borra las demás líneas `DB_*`
 y crea el archivo vacío `database/database.sqlite`.
 
-### Cuentas de prueba (las crea el seeder; cámbialas antes de publicar la aplicación)
+### Cuenta del administrador (sin contraseñas en el repositorio)
 
-| Rol | Correo | Contraseña |
-|---|---|---|
-| Administrador | admin@arequipasegura.test | Admin#2026 |
-| Moderador | moderador@arequipasegura.test | Moderador#2026 |
+El seeder **no contiene contraseñas**. Antes de `php artisan migrate --seed`, define en tu `.env`:
+
+```env
+ADMIN_EMAIL=tu-correo@ejemplo.com
+ADMIN_PASSWORD=una-contraseña-larga-y-única   # mínimo 12 caracteres; no la subas a GitHub
+SEED_DEMO=false                               # true solo en tu computadora: crea cuentas demo con clave aleatoria
+```
+
+- Si `ADMIN_EMAIL` o `ADMIN_PASSWORD` faltan, no se crea ninguna cuenta.
+- Toda cuenta creada por el seeder o por el administrador debe **cambiar su contraseña en el primer ingreso**
+  (`/cuenta/contrasena`).
+- Con `SEED_DEMO=true` (nunca en producción) se crean `demo.admin@…` y `demo.moderador@…` con contraseñas aleatorias que
+  se muestran una sola vez en la consola.
 
 Los reportes de ejemplo solo se crean si `APP_ENV=local`.
 
@@ -61,6 +70,7 @@ Los reportes de ejemplo solo se crean si `APP_ENV=local`.
 | `/reportar` | Formulario de reporte (sin cuenta) |
 | `/emergencias` | Botones de llamada y botón SOS |
 | `/ingresar` | Inicio de sesión de moderadores y administradores |
+| `/cuenta/contrasena` | Cambio de la propia contraseña (obligatorio en el primer ingreso) |
 | `/panel/reportes` | Moderación de reportes (moderador o administrador) |
 | `/admin/categorias`, `/admin/contactos`, `/admin/usuarios` | CRUD del administrador |
 
@@ -70,11 +80,12 @@ Los reportes de ejemplo solo se crean si `APP_ENV=local`.
 php artisan test
 ```
 
-Son 27 pruebas (usan SQLite en memoria; no tocan la base de datos MySQL). Cubren: envío de reportes sin cuenta,
+Son 43 pruebas (usan SQLite en memoria; no tocan la base de datos MySQL). Cubren: envío de reportes sin cuenta,
 validación en el servidor, rechazo de archivos que no son imágenes, redirección al login, autorización por roles,
 usuarios desactivados, moderación (aprobar, rechazar, eliminar), CRUD de categorías, vencimiento a 7 días, mapa solo
-con alertas vigentes, prevención de XSS (texto con `<script>` escapado), entrada con comilla (SQL) y módulo de
-emergencias.
+con alertas vigentes, prevención de XSS (texto con `<script>` escapado), entrada con comilla (SQL), módulo de
+emergencias, credenciales (seeder sin claves, rotación de cuentas demo, cambio obligatorio de contraseña) y cabeceras
+de seguridad (CSP sin JavaScript en línea y HSTS).
 
 ## Requisitos de la consigna y dónde se cumplen
 
@@ -108,9 +119,27 @@ tests/Feature/              Pruebas automáticas
 ## Producción (resumen)
 
 1. `APP_ENV=production`, `APP_DEBUG=false` (sin mensajes de error detallados) y HTTPS.
-2. Cron único: `* * * * * cd /ruta/proyecto && php artisan schedule:run >> /dev/null 2>&1`
-3. Cambiar las contraseñas del seeder, verificar los números de emergencia desde el panel de administración y
-   configurar copias de seguridad de la base de datos y de `storage/app/private`.
+2. Variables secretas (`APP_KEY`, `DB_*`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`) solo en el panel del hosting, nunca en el repositorio.
+3. Ejecutar `php artisan migrate --force` contra la base de datos de producción.
+4. Si alguna vez se publicaron contraseñas de demostración: `php artisan seguridad:rotar-cuentas-demo` (cambia y desactiva
+   las cuentas `@arequipasegura.test`) y verificar en el sitio publicado que las claves antiguas ya no funcionan.
+5. Cron único: `* * * * * cd /ruta/proyecto && php artisan schedule:run >> /dev/null 2>&1`
+6. Verificar los números de emergencia desde el panel y configurar copias de seguridad de la base de datos.
+
+## Seguridad
+
+Correcciones aplicadas tras el informe de seguridad del docente (27/11/2026):
+
+| Hallazgo | Corrección |
+|---|---|
+| H01 y H02 · Credenciales por defecto (CWE-798 / CWE-1392, OWASP A07) | Seeder sin contraseñas (variables de entorno), cuentas demo solo locales y con clave aleatoria, comando `seguridad:rotar-cuentas-demo`, cambio obligatorio de contraseña en el primer ingreso, cierre de otras sesiones al cambiarla (`auth.session`) y contraseñas de 12 caracteres o más. |
+| H03 · Sin Content-Security-Policy (CWE-693 / CWE-1021, OWASP A05) | Middleware `CabecerasSeguridad`: CSP sin JavaScript en línea, `frame-ancestors 'none'`, HSTS, `Permissions-Policy`, `X-Frame-Options`, `nosniff` y `Referrer-Policy`. Las confirmaciones de borrado pasaron de `onsubmit` en línea a `public/js/confirmar.js`. Cookies de sesión con `Secure` y `HttpOnly`. |
+
+Verificación rápida en producción:
+
+```bash
+curl -sI https://arequipa-segura-hazel.vercel.app/ | grep -iE "content-security|strict-transport|x-frame"
+```
 
 ## Referencias y licencias
 
